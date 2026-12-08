@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>600 Câu Hỏi Sát Hạch Lái Xe 2025 | Quizizz Local</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button id="btn-home-logo" class="brand" type="button" title="Về trang chủ">
+        <span class="brand-badge">600 Q</span>
+        <span class="brand-text">Drive<strong>Quizizz</strong> <small>Bộ Công An 2025</small></span>
+      </button>
+
+      <div id="topbar-center" class="topbar-center hidden">
+        <div class="pill" id="hud-progress">1 / 600</div>
+        <div class="pill pill-streak" id="hud-streak" title="Chuỗi trả lời đúng">🔥 <span>0</span></div>
+        <div class="pill pill-score" id="hud-score" title="Điểm Quizizz">⭐ <span>0</span></div>
+        <div class="pill pill-timer" id="hud-timer" title="Thời gian">⏱ <span>45s</span></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Bật / Tắt âm thanh">🔊</button>
+        <button id="btn-exit-session" class="btn-ghost hidden" type="button">✕ Thoát</button>
+      </div>
+    </header>
+
+    <!-- TIMER PROGRESS BAR -->
+    <div id="timer-track" class="timer-track hidden">
+      <div id="timer-fill" class="timer-fill"></div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="view">
+      <section class="hero">
+        <div class="hero-tag">Bộ Công An • Cục CSGT 2025 • Đủ 600 câu nguyên bản • 318 hình ảnh gốc</div>
+        <h1>Bộ 600 Câu Hỏi Sát Hạch Lái Xe <span>Cơ Giới Đường Bộ</span></h1>
+        <p class="hero-sub">Giao diện luyện tập tương tác kiểu Quizizz chạy 100% offline trên máy tính — giữ nguyên toàn bộ nội dung câu hỏi, đáp án và hình ảnh từ tài liệu gốc.</p>
+
+        <div class="stats-strip">
+          <div class="stat-chip"><strong id="stat-mastered">0</strong><span>Đã làm đúng / 600</span></div>
+          <div class="stat-chip stat-warn"><strong id="stat-wrong">0</strong><span>Câu cần ôn lại</span></div>
+          <div class="stat-chip stat-gold"><strong id="stat-best-streak">0</strong><span>Chuỗi đúng cao nhất</span></div>
+          <div class="stat-chip"><strong id="stat-exams">0</strong><span>Đề thi thử đã làm</span></div>
+        </div>
+      </section>
+
+      <section class="mode-grid">
+        <!-- Card 1: Full 600 Quizizz Practice -->
+        <article class="mode-card card-purple">
+          <div class="mode-icon">🎮</div>
+          <h2>Luyện tập Quizizz (600 câu)</h2>
+          <p>Chơi đầy đủ 600 câu với phản hồi đúng/sai tức thì, điểm thưởng tốc độ, chuỗi combo và phím tắt 1–4.</p>
+          <div class="mode-controls">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="opt-shuffle" /> Xáo trộn ngẫu nhiên
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="opt-untimed" /> Học không giới hạn giờ
+            </label>
+            <div class="jump-row">
+              <label for="opt-start-q">Bắt đầu từ câu:</label>
+              <input type="number" id="opt-start-q" min="1" max="600" value="1" />
+            </div>
+          </div>
+          <button id="btn-start-practice" class="btn-primary" type="button">Bắt đầu luyện 600 câu →</button>
+        </article>
+
+        <!-- Card 2: Official License Tier Exams -->
+        <article class="mode-card card-teal">
+          <div class="mode-icon">📝</div>
+          <h2>Thi thử theo hạng GPLX</h2>
+          <p>Đề thi tổng hợp từ đủ 6 chương theo đúng số câu và thời gian sát hạch từng hạng bằng lái ô tô.</p>
+          <div class="exam-tier-grid">
+            <button id="btn-exam-b" class="btn-tier" type="button">
+              <strong>Hạng B</strong>
+              <span>30 câu • 20p (≥27)</span>
+            </button>
+            <button id="btn-exam-c1" class="btn-tier btn-tier-alt" type="button">
+              <strong>Hạng C1</strong>
+              <span>35 câu • 22p (≥32)</span>
+            </button>
+            <button id="btn-exam-c" class="btn-tier btn-tier-indigo" type="button">
+              <strong>Hạng C</strong>
+              <span>40 câu • 24p (≥36)</span>
+            </button>
+            <button id="btn-exam-d" class="btn-tier btn-tier-emerald" type="button">
+              <strong>Hạng D1–D</strong>
+              <span>45 câu • 26p (≥41)</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: 318 Image Questions -->
+        <article class="mode-card card-pink">
+          <div class="mode-icon">🖼️</div>
+          <h2>318 Câu Có Hình Ảnh</h2>
+          <p>Luyện tập toàn bộ câu hỏi có ký hiệu bảng đồng hồ, biển báo đường bộ, vạch kẻ đường và giải thế sa hình.</p>
+          <button id="btn-start-images" class="btn-pink" type="button">Luyện 318 câu hình ảnh →</button>
+        </article>
+
+        <!-- Card 4: Wrong Questions Review -->
+        <article class="mode-card card-orange">
+          <div class="mode-icon">🔁</div>
+          <h2>Ôn lại các câu hay sai</h2>
+          <p>Tự động lưu những câu bạn từng trả lời sai. Khi bạn trả lời đúng lại, câu đó sẽ được gỡ khỏi danh sách.</p>
+          <div class="btn-row">
+            <button id="btn-start-wrong" class="btn-warn" type="button">Làm lại (<span id="btn-wrong-count">0</span> câu)</button>
+            <button id="btn-reset-progress" class="btn-outline" type="button" title="Xóa dữ liệu đã lưu">Đặt lại</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6 Chapters -->
+      <section class="chapters-section">
+        <div class="section-head">
+          <h3>📚 Luyện theo 6 chương chuẩn tài liệu</h3>
+          <button id="btn-open-browse" class="btn-secondary" type="button">🔍 Tra cứu toàn bộ 600 câu &amp; đáp án</button>
+        </div>
+        <div id="chapter-list" class="chapter-grid"></div>
+      </section>
+    </main>
+
+    <!-- PLAY VIEW (QUIZIZZ + EXAM MODE) -->
+    <main id="view-play" class="view hidden">
+      <div class="play-layout">
+        <!-- Main Stage -->
+        <div class="stage">
+          <div class="question-card">
+            <div class="q-meta">
+              <span id="q-chapter-tag" class="meta-chip">Chương I</span>
+              <span id="q-number-pill" class="meta-chip meta-num">Câu 1</span>
+              <span id="q-page-pill" class="meta-chip">Trang 4</span>
+            </div>
+
+            <div id="score-toast" class="score-toast hidden">+900</div>
+            <h2 id="q-text" class="q-text">Đang tải câu hỏi...</h2>
+
+            <div id="q-image-wrap" class="q-image-wrap hidden">
+              <img id="q-image" src="" alt="Hình minh họa câu hỏi" />
+              <span class="zoom-hint">🔍 Bấm vào ảnh để phóng to</span>
+            </div>
+          </div>
+
+          <div id="options-grid" class="options-grid"></div>
+
+          <!-- Feedback & Navigation Bar -->
+          <div class="play-footer">
+            <div id="feedback-banner" class="feedback-banner hidden">
+              <span id="feedback-icon"></span>
+              <span id="feedback-text"></span>
+            </div>
+
+            <div class="play-nav">
+              <button id="btn-prev" class="btn-outline" type="button">← Câu trước</button>
+              <button id="btn-next" class="btn-primary" type="button">Câu tiếp theo →</button>
+              <button id="btn-submit-exam" class="btn-success hidden" type="button">✓ Nộp bài thi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigator (shown in Exam mode) -->
+        <aside id="exam-sidebar" class="exam-sidebar hidden">
+          <div class="sidebar-head">
+            <strong id="sidebar-title">Bảng câu hỏi</strong>
+            <span id="sidebar-answered">0/30 đã chọn</span>
+          </div>
+          <div id="nav-grid" class="nav-grid"></div>
+          <div class="sidebar-legend">
+            <span><i class="dot dot-current"></i>Đang làm</span>
+            <span><i class="dot dot-done"></i>Đã chọn</span>
+            <span><i class="dot dot-empty"></i>Chưa làm</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- RESULT VIEW -->
+    <main id="view-result" class="view hidden">
+      <section class="result-card">
+        <div id="result-badge" class="result-badge">🎉 HOÀN THÀNH</div>
+        <h2 id="result-title">Kết quả luyện tập</h2>
+        <p id="result-subtitle" class="result-sub"></p>
+
+        <div class="result-metrics">
+          <div class="metric-box"><strong id="res-correct">0/0</strong><span>Trả lời đúng</span></div>
+          <div class="metric-box"><strong id="res-accuracy">0%</strong><span>Độ chính xác</span></div>
+          <div class="metric-box"><strong id="res-score">0</strong><span>Điểm Quizizz</span></div>
+          <div class="metric-box"><strong id="res-streak">0</strong><span>Chuỗi đúng tối đa</span></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-retry-wrong-session" class="btn-warn hidden" type="button">🔁 Làm lại các câu vừa sai</button>
+          <button id="btn-play-again" class="btn-primary" type="button">Chơi lại</button>
+          <button id="btn-back-home" class="btn-outline" type="button">Về trang chủ</button>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-head">
+          <h3>Chi tiết từng câu</h3>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-review-filter="all" type="button">Tất cả</button>
+            <button class="filter-btn" data-review-filter="wrong" type="button">Chỉ câu sai</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+
+    <!-- BROWSE / SEARCH VIEW -->
+    <main id="view-browse" class="view hidden">
+      <section class="browse-header">
+        <div>
+          <h2>🔍 Tra cứu 600 câu hỏi &amp; đáp án gốc</h2>
+          <p class="hero-sub">Tìm theo số câu (1–600) hoặc từ khóa, lọc theo 6 chương hoặc lọc 318 câu có hình ảnh.</p>
+        </div>
+        <button id="btn-browse-home" class="btn-outline" type="button">← Về trang chủ</button>
+      </section>
+
+      <div class="browse-toolbar">
+        <input id="browse-search" type="search" placeholder="Nhập số câu (VD: 36, 301, 486) hoặc từ khóa (VD: nồng độ cồn, tốc độ, rẽ trái)..." />
+        <select id="browse-filter">
+          <option value="all">Tất cả 600 câu</option>
+          <option value="image">Chỉ 318 câu có hình ảnh</option>
+          <option value="text">Chỉ 282 câu không có ảnh</option>
+          <option value="ch1">Chương I (Câu 1–180)</option>
+          <option value="ch2">Chương II (Câu 181–205)</option>
+          <option value="ch3">Chương III (Câu 206–263)</option>
+          <option value="ch4">Chương IV (Câu 264–300)</option>
+          <option value="ch5">Chương V (Câu 301–485)</option>
+          <option value="ch6">Chương VI (Câu 486–600)</option>
+        </select>
+        <span id="browse-count" class="meta-chip">600 câu</span>
+      </div>
+
+      <div id="browse-list" class="browse-list"></div>
+      <div id="browse-more-wrap" class="browse-more-wrap hidden">
+        <button id="btn-browse-more" class="btn-secondary" type="button">Hiển thị thêm câu hỏi</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- IMAGE ZOOM LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button">✕</button>
+    <img id="lightbox-img" src="" alt="Ảnh phóng to" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
